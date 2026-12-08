@@ -1,0 +1,1 @@
+{"name": "M’s COFFEE", "short_name": "M’s COFFEE", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#eee9df", "theme_color": "#302820", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
