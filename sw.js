@@ -1,47 +1,28 @@
-const CACHE = 'ms-coffee-v1';
+const C = 'ms-brew-v5';
 
-const FILES = [
+self.addEventListener('install', e =>
+  e.waitUntil(
+    caches.open(C).then(c =>
+      c.addAll(['./', './index.html', './manifest.json', './icon.png'])
+    ).then(() => self.skipWaiting())
+  )
+);
 
-  './',
+self.addEventListener('activate', e =>
+  e.waitUntil(
+    caches.keys().then(ks =>
+      Promise.all(ks.filter(k =>
+        k.startsWith('ms-brew-') && k !== C
+      ).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  )
+);
 
-  './index.html',
-
-  './manifest.json',
-
-  './icon.png'
-
-];
-
-self.addEventListener('install', event => {
-
-  event.waitUntil(
-
-    caches.open(CACHE).then(cache => cache.addAll(FILES))
-
-  );
-
-  self.skipWaiting();
-
-});
-
-self.addEventListener('activate', event => {
-
-  event.waitUntil(self.clients.claim());
-
-});
-
-self.addEventListener('fetch', event => {
-
-  if (event.request.method !== 'GET') return;
-
-  event.respondWith(
-
-    caches.match(event.request).then(response => {
-
-      return response || fetch(event.request);
-
-    })
-
-  );
-
+self.addEventListener('fetch', e => {
+  if (e.request.method === 'GET' &&
+      new URL(e.request.url).origin === self.location.origin)
+    e.respondWith(
+      caches.open(C).then(c => c.match(e.request))
+      .then(r => r || fetch(e.request))
+    );
 });
