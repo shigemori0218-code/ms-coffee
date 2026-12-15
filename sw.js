@@ -1,4 +1,4 @@
-const C = 'ms-brew-v5';
+const C = 'ms-brew-v51';
 
 self.addEventListener('install', e =>
   e.waitUntil(
